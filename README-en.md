@@ -82,7 +82,7 @@ python -m llmjp_live.offline --hf-repo llm-jp/llm-jp-live-v1 --input user.wav --
 - The first run needs about 23 GB of disk space for the downloaded components.
 - To prevent echo of the model's speech output, please use earphones or headphones instead of speakers.
 - When a dialogue exceeds 12 minutes, the model continues after clearing the earlier context.
-- Generation defaults (text: temperature 0.7, top-p 0.9; speech: temperature 0.8, top-k 250, etc.) can be listed and changed; see `python -m llmjp_live.server --help`.
+- Generation defaults are temperature 0.7 and top-p 0.9 for text, and temperature 0.8 and top-k 250 for speech. The text settings can be listed and changed with `python -m llmjp_live.server --help`; the speech settings are fixed.
 
 
 ## Training Details

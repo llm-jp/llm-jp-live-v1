@@ -82,7 +82,7 @@ python -m llmjp_live.offline --hf-repo llm-jp/llm-jp-live-v1 --input user.wav --
 - 初回は，取得する部品のために約23 GBのディスク容量が必要です．
 - モデルの発話音声がエコーすることを避けるため，対話時にはスピーカではなくイヤホン・ヘッドホンを使用してください．
 - 対話が12分を超えると，それまでの文脈を消して続けます．
-- 生成の既定値（テキスト：温度0.7，top-p 0.9，音声：温度0.8，top-k 250など）は，`python -m llmjp_live.server --help` で確認・変更できます．
+- 生成の既定値は，テキストが温度0.7・top-p 0.9，音声が温度0.8・top-k 250です．テキストの値は `python -m llmjp_live.server --help` で確認・変更できます．音声の値は固定です．
 
 
 ## Training Details
