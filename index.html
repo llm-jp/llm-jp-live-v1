@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="日本語大規模言語モデルを基盤とした同時双方向音声対話モデル LLM-jp-Live-v1 の対話例と評価結果。">
+  <title>LLM-jp-Live-v1 | 同時双方向音声対話モデル</title>
+  <link rel="stylesheet" href="css/style.css?v=20261223d">
+</head>
+<body>
+  <a class="skip" href="#main">本文に移動</a>
+  <main id="main">
+    <section id="top" class="section overview-section" aria-labelledby="main-title">
+      <header class="hero">
+        <h1 id="main-title">LLM-jp-Live-v1</h1>
+        <p class="tagline">日本語大規模言語モデルを基盤とした同時双方向音声対話モデル</p>
+        <div class="actions" aria-label="モデル・コードのリンク">
+          <a class="action secondary" href="https://huggingface.co/llm-jp/llm-jp-live-v1" target="_blank" rel="noopener noreferrer">🤗 Hugging Face <span aria-hidden="true">↗</span></a>
+          <a class="action primary" href="https://github.com/llm-jp/llm-jp-live-v1" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="affiliation">国立情報学研究所 大規模言語モデル研究開発センター<br class="mobile-break"> <a href="https://llmc.nii.ac.jp/llm-jp/" target="_blank" rel="noopener noreferrer">LLM-jp 対話ワーキンググループ</a></p>
+      </header>
+      <section class="featured-section" aria-labelledby="featured-title">
+        <h2 id="featured-title" class="sr-only">デモ動画</h2>
+        <div id="featured-demo" class="featured-demo"></div>
+        <noscript>動画の表示にはJavaScriptを有効にしてください。</noscript>
+      </section>
+      <p class="intro">LLM-jp-4 8B Instructを基盤として、日本語の言語処理能力や知識を活用したリアルタイム音声対話を実現します。相手の音声を聞きながら応答を生成し、相づちや割り込みなど、会話の間合いを考慮したやり取りが可能です。</p>
+    </section>
+
+    <section id="demos" class="section samples-section" aria-labelledby="demos-title">
+      <div class="section-heading">
+        <h2 id="demos-title">LLM-jp-Live-v1の音声対話サンプル</h2>
+      </div>
+      <div id="demo-grid" class="demo-grid"></div>
+      <noscript>動画の表示にはJavaScriptを有効にしてください。</noscript>
+    </section>
+
+    <section id="evaluation" class="section evaluation-section" aria-labelledby="evaluation-title">
+      <div class="section-heading">
+        <h2 id="evaluation-title">評価結果</h2>
+        <p>本モデルを、日本語の同時双方向音声対話モデルと比較しました。研究会（SLUD 第108回）での発表の後にモデルを一部変更し、公開モデルを用いて改めて評価しました。このため、発表論文に記載されている評価結果とは一部異なります。</p>
+        <p class="comparison-models"><strong>比較モデル：</strong><a href="https://huggingface.co/llm-jp/llm-jp-moshi-v1" target="_blank" rel="noopener noreferrer">LLM-jp-Moshi v1</a>、<a href="https://huggingface.co/llm-jp/llm-jp-moshi-v1.1-base" target="_blank" rel="noopener noreferrer">LLM-jp-Moshi v1.1-base</a>、<a href="https://huggingface.co/nu-dialogue/j-moshi-ext" target="_blank" rel="noopener noreferrer">J-Moshi-ext</a>、<a href="https://huggingface.co/higurashi-ai/Haru-4B" target="_blank" rel="noopener noreferrer">Haru 4B</a>、<a href="https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview" target="_blank" rel="noopener noreferrer">Haru 122B（Preview）</a></p>
+        <p class="figure-note">Haru 122Bは、公開元がプレビュー版として公開しているモデル（Haru-122B-A10B-Preview）です。図中では「Haru 122B」と表記しています。</p>
+      </div>
+
+      <section class="evaluation-group" aria-labelledby="arena-title">
+        <h3 id="arena-title">主観評価</h3>
+        <p>人間が実際にモデルと音声対話を行い、対話品質を比較しました。</p>
+        <figure class="evaluation-figure">
+          <figcaption><h4>ペア比較（Arena）</h4><p>LLM-jp-Moshi v1、v1.1-base、J-Moshi-ext、Haru 4Bとの比較では、本モデルがより好まれる傾向が確認されました。</p></figcaption>
+          <button type="button" class="figure-zoom" aria-label="ペア比較（Arena）の図を拡大" data-zoom>
+            <img src="assets/figures/arena-preference.png" width="1588" height="641" alt="ペア比較の投票結果（勝ち、引き分け、負け）: Haru 122B 11、6、17。Haru 4B 19、4、9。LLM-jp-Moshi v1.1-base 19、3、8。J-Moshi-ext 26、0、6。LLM-jp-Moshi v1 32、1、0。" loading="lazy">
+            <span class="zoom-caption" aria-hidden="true">図を拡大 ↗</span>
+          </button>
+          <p class="figure-note">勝率は引き分けを除いた勝ちの割合。棒内は投票数（本モデルの勝ち／引き分け／比較モデルの勝ち）。</p>
+        </figure>
+
+        <figure class="evaluation-figure">
+          <figcaption><h4>項目別の人手評価</h4><p>音声の品質、タイミング、話し方、応答内容の4項目について評価しました。</p></figcaption>
+          <button type="button" class="figure-zoom" aria-label="項目別の人手評価の図を拡大" data-zoom>
+            <img src="assets/figures/arena-scores.png" width="1653" height="800" alt="4項目の5点満点評価。本モデルの音声の品質2.93、タイミング3.59、話し方3.58、応答内容3.55。" loading="lazy">
+            <span class="zoom-caption" aria-hidden="true">図を拡大 ↗</span>
+          </button>
+          <p class="figure-note">1〜5点で採点。本モデルは5種類の相手との対戦全体、比較モデルは本モデルとの対戦時の集計です。</p>
+        </figure>
+      </section>
+
+      <section class="evaluation-group" aria-labelledby="language-title">
+        <h3 id="language-title">日本語ベンチマーク</h3>
+        <p>日本語の言語処理能力を測る複数のベンチマークを音声入力形式で実施しました。</p>
+        <p class="comparison-models"><strong>使用したベンチマーク：</strong><a class="reference-link" href="https://huggingface.co/datasets/SkelterLabsInc/JaQuAD" target="_blank" rel="noopener noreferrer">JaQuAD</a>、ELYZA・Spoken-ELYZA（<a class="reference-link" href="https://huggingface.co/datasets/sbintuitions/voicebench-ja" target="_blank" rel="noopener noreferrer">VoiceBench-ja</a>）、<a class="reference-link" href="https://github.com/Stability-AI/FastChat" target="_blank" rel="noopener noreferrer">Japanese MT-Bench</a></p>
+        <figure class="evaluation-figure">
+          <button type="button" class="figure-zoom" aria-label="日本語ベンチマークの図を拡大" data-zoom>
+            <img src="assets/figures/japanese-benchmarks.png" width="2340" height="735" alt="JaQuAD、ELYZA、Spoken-ELYZA、MT-Benchの1ターン目と2ターン目の5指標。掲載した比較モデルの中で本モデルが最も高い値。" loading="lazy">
+            <span class="zoom-caption" aria-hidden="true">図を拡大 ↗</span>
+          </button>
+          <p class="figure-note">音声入力・5回生成の平均。Gemma 4 31Bが応答テキストを採点。Haruは質問に正確に答える人物設定を使用しています。指標ごとに得点範囲が異なります。</p>
+        </figure>
+      </section>
+
+      <section class="evaluation-group" aria-labelledby="timing-title">
+        <h3 id="timing-title">会話のタイミング</h3>
+        <p>発話の間合いと、モデルの発話中にユーザーが割り込んだ際の応答を評価しました。</p>
+        <figure class="evaluation-figure">
+          <figcaption><h4><a class="reference-link" href="https://github.com/llm-jp/full-duplex-bench-ja" target="_blank" rel="noopener noreferrer">Full-Duplex-Bench-JA</a></h4><p>言いよどみ、相づち、話者交替の場面における、モデルが話し始めた割合（TOR）を比較しました。ベンチマーク：<a class="reference-link" href="https://github.com/llm-jp/full-duplex-bench-ja" target="_blank" rel="noopener noreferrer">github.com/llm-jp/full-duplex-bench-ja</a></p></figcaption>
+          <button type="button" class="figure-zoom" aria-label="Full-Duplex-Bench-JAの図を拡大" data-zoom>
+            <img src="assets/figures/fd-bench-ja.png" width="1980" height="771" alt="話し始めた割合。本モデルの言いよどみ0.09、相づち0.35、話者交替0.50。言いよどみと相づちは低いほど良く、話者交替は高いほど良い。" loading="lazy">
+            <span class="zoom-caption" aria-hidden="true">図を拡大 ↗</span>
+          </button>
+          <p class="figure-note">言いよどみ・相づちでは相手の話を待つこと、話者交替では話し始めることが望ましい。相づちは参考値。場面数は順に202、191、163。</p>
+        </figure>
+        <figure class="evaluation-figure">
+          <figcaption><h4>割り込みへの対応</h4><p>相手が割り込んだときの反応時間と、返事が割り込みの内容に沿っているかを比較しました。</p></figcaption>
+          <button type="button" class="figure-zoom" aria-label="割り込み評価の図を拡大" data-zoom>
+            <img src="assets/figures/interruption.png" width="1980" height="771" alt="本モデルの止まるまで0.74秒、次に話し始めるまで0.42秒、返事の関連度4.19（5点満点）。" loading="lazy">
+            <span class="zoom-caption" aria-hidden="true">図を拡大 ↗</span>
+          </button>
+          <p class="figure-note">止まるまでは割り込み開始から発話終了まで、次に話し始めるまでは割り込み終了から次の発話開始まで。秒数は中央値。関連度はGemma 4 31Bで採点。次の発話は元の話の続きの場合もあるため、時間は関連度と併せて参照してください。</p>
+        </figure>
+      </section>
+    </section>
+    <section class="section resources" aria-labelledby="resources-title">
+      <h2 id="resources-title">モデルとコード</h2>
+      <p>モデルの詳細、利用方法、重みについては各リポジトリをご覧ください。</p>
+      <div class="actions">
+        <a class="action primary" href="https://github.com/llm-jp/llm-jp-live-v1" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="action secondary" href="https://huggingface.co/llm-jp/llm-jp-live-v1" target="_blank" rel="noopener noreferrer">Hugging Face <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section id="citation" class="section citation-section" aria-labelledby="citation-title">
+      <div class="section-heading"><h2 id="citation-title">引用</h2></div>
+      <p class="cite-lead">LLM-jp-Live-v1を使用する場合は、以下を引用してください。</p>
+      <pre class="bibtex"><code>@inproceedings{kojima2026fullduplex,
+    title={日本語大規模言語モデルを起点とした全二重音声対話モデルの構築と学習方法の検討},
+    author={小島啓吾 and 藤江真也 and 高道慎之介 and 小川哲司 and 東中竜一郎},
+    booktitle={人工知能学会 言語・音声理解と対話処理研究会（SLUD）第108回研究会},
+    pages={244--249},
+    year={2026},
+    month={Nov},
+    doi={10.11517/jsaislud.108.0_244}
+}</code></pre>
+      <p class="cite-lead">評価に用いたSpoken Dialogue Arenaの文献は次のとおりです。</p>
+      <pre class="bibtex"><code>@inproceedings{abe2026arena,
+    title={Spoken Dialogue Arena：全二重音声対話システムのライブA/B評価プラットフォーム},
+    author={阿部雄斗 and 佐伯真於 and 藤江真也 and 高道慎之介 and 小川哲司 and 東中竜一郎},
+    booktitle={人工知能学会 言語・音声理解と対話処理研究会（SLUD）第108回研究会},
+    pages={305--310},
+    year={2026},
+    month={Nov},
+    doi={10.11517/jsaislud.108.0_305}
+}</code></pre>
+    </section>
+    <section id="acknowledgments" class="section ack-section" aria-labelledby="ack-title">
+      <div class="section-heading"><h2 id="ack-title">謝辞</h2></div>
+      <p>本研究では、国立研究開発法人産業技術総合研究所および株式会社AIST Solutionsが提供するAI橋渡しクラウド（ABCI）3.0を、「ABCI 3.0開発加速利用」の支援を受けて実施しました。</p>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner"><span>LLM-jp 対話ワーキンググループ</span><a href="#top">ページ先頭へ ↑</a></div>
+  </footer>
+  <dialog id="image-dialog" class="image-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-bar"><p id="dialog-title">評価結果</p><button type="button" id="close-dialog" aria-label="拡大表示を閉じる">閉じる ×</button></div>
+    <div class="dialog-content"><img id="dialog-image" alt=""></div>
+  </dialog>
+  <script src="data/demos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
